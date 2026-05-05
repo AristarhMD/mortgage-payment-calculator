@@ -5,10 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Mortgage repayment calculator</title>
     <link rel="stylesheet" href="./css/style.css" />
+    <script src="script.js" defer></script>
   </head>
-  <body class="font-jarkarta md:bg-slate-100 py-10">
+  <body
+    class="font-jarkarta h-screen md:bg-slate-100 py-10 desk:flex desk:justify-center desk:items-center"
+  >
     <div
-      class="container md:w-[clamp(43rem,89.58%,63rem)] md:bg-white md:mx-auto md:rounded-3xl md:overflow-hidden desk:flex"
+      class="container md:w-[clamp(43rem,89.58%,63rem)] md:bg-white md:mx-auto md:rounded-3xl md:overflow-hidden desk:grid desk:grid-cols-2 desk:w-[70%]"
     >
       <section class="py-8 md:p-10">
         <div class="px-4 flex flex-col gap-6 md:gap-10 md:px-0">
@@ -26,7 +29,11 @@
             </button>
           </div>
 
-          <form action="#" class="flex flex-col gap-6" novalidate>
+          <form
+            action="#"
+            class="form-container flex flex-col gap-6"
+            novalidate
+          >
             <!-- First input -->
             <div class="flex flex-col gap-3">
               <label
@@ -35,12 +42,13 @@
                 >Mortgage Amount</label
               >
               <div
-                class="group flex flex-row w-full gap-0 border border-slate-500 cursor-pointer rounded overflow-hidden hover:border-slate-900 active:border-lime peer-invalid:border-red"
+                class="group flex flex-row w-full gap-0 border border-slate-500 cursor-pointer rounded overflow-hidden hover:border-slate-900 active:border-lime active:bg-lime/15"
               >
                 <input
                   id="mortgage-amount"
                   type="text"
                   pattern="^[0-9]+$"
+                  name="mortgage-amount"
                   class="order-1 w-full peer no-spinner outline-none px-4"
                 />
                 <span
@@ -49,7 +57,7 @@
                 >
               </div>
               <p
-                class="mortgage-amount font-medium text-sm leading-[150%] text-red"
+                class="error-message font-medium text-sm leading-[150%] text-red hidden"
               ></p>
             </div>
 
@@ -64,12 +72,13 @@
                   >Mortgage Term</label
                 >
                 <div
-                  class="group flex flex-row w-full gap-0 border border-slate-500 cursor-pointer rounded overflow-hidden hover:border-slate-900 active:border-lime peer-invalid:border-red"
+                  class="group flex flex-row w-full gap-0 border border-slate-500 cursor-pointer rounded overflow-hidden hover:border-slate-900 active:border-lime active:bg-lime/15"
                 >
                   <input
                     id="mortgage-term"
                     type="text"
                     pattern="^[0-9]+$"
+                    name="mortgage-term"
                     class="w-full peer no-spinner outline-none px-4"
                   />
                   <span
@@ -91,12 +100,13 @@
                   >Interest Rate</label
                 >
                 <div
-                  class="group flex flex-row w-full gap-0 border border-slate-500 cursor-pointer rounded overflow-hidden hover:border-slate-900 active:border-lime peer-invalid:border-red"
+                  class="group flex flex-row w-full gap-0 border border-slate-500 cursor-pointer rounded overflow-hidden hover:border-slate-900 active:border-lime active:bg-lime/15"
                 >
                   <input
                     id="interest-rate"
                     type="text"
                     pattern="^[0-9]+$"
+                    name="interest-rate"
                     class="w-full peer no-spinner outline-none px-4"
                   />
                   <span
@@ -119,7 +129,7 @@
 
               <label
                 for="repayment"
-                class="w-full flex flex-row border border-slate-500 rounded items-center justify-start px-4 py-3 gap-4 cursor-pointer overflow-hidden hover:border-slate-900 active:border-lime active:bg-lime/15;"
+                class="w-full flex flex-row border border-slate-500 rounded items-center justify-start px-4 py-3 gap-4 cursor-pointer overflow-hidden hover:border-slate-900 active:border-lime active:bg-lime/15"
               >
                 <input
                   type="radio"
@@ -135,7 +145,7 @@
 
               <label
                 for="interest"
-                class="w-full flex flex-row border border-slate-500 rounded items-center justify-start px-4 py-3 gap-4 cursor-pointer overflow-hidden hover:border-slate-900 active:border-lime active:bg-lime/15;"
+                class="w-full flex flex-row border border-slate-500 rounded items-center justify-start px-4 py-3 gap-4 cursor-pointer overflow-hidden hover:border-slate-900 active:border-lime active:bg-lime/15"
               >
                 <input
                   type="radio"
@@ -171,7 +181,9 @@
         </div>
       </section>
 
-      <section class="w-full py-8 px-6 bg-slate-900 md:p-10">
+      <section
+        class="w-full py-8 px-6 bg-slate-900 md:p-10 desk:flex desk:justify-center desk:items-center desk:rounded-bl-[5rem]"
+      >
         <div
           class="presentation flex flex-col justify-center gap-4 items-center text-center"
         >
