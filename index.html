@@ -4,6 +4,12 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Mortgage repayment calculator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="./css/style.css" />
     <script src="script.js" defer></script>
   </head>
@@ -23,7 +29,7 @@
             </h1>
             <button
               type="button"
-              class="text-slate-700 font-jarkarta font-medium text-base leading-[150%] underline underline-offset-3 cursor-pointer hover:text-slate-900"
+              class="clearBtn text-slate-700 font-jarkarta font-medium text-base leading-[150%] underline underline-offset-3 cursor-pointer hover:text-slate-900"
             >
               Clear All
             </button>
@@ -49,7 +55,7 @@
                   type="text"
                   pattern="^[0-9]+$"
                   name="mortgage-amount"
-                  class="order-1 w-full peer no-spinner outline-none px-4"
+                  class="font-jarkarta font-bold text-lg leading-[125%] order-1 w-full peer no-spinner outline-none px-4"
                 />
                 <span
                   class="group-active:bg-lime group-active:text-slate-900 font-bold py-3 px-4 bg-slate-100 text-slate-700 peer-invalid:bg-red peer-invalid:text-white"
@@ -79,7 +85,7 @@
                     type="text"
                     pattern="^[0-9]+$"
                     name="mortgage-term"
-                    class="w-full peer no-spinner outline-none px-4"
+                    class="font-jarkarta font-bold text-lg leading-[125%] w-full peer no-spinner outline-none px-4"
                   />
                   <span
                     class="group-active:bg-lime group-active:text-slate-900 font-bold py-3 px-4 bg-slate-100 text-slate-700 peer-invalid:bg-red peer-invalid:text-white"
@@ -105,9 +111,9 @@
                   <input
                     id="interest-rate"
                     type="text"
-                    pattern="^[0-9]+$"
+                    pattern="^[0-9.]+$"
                     name="interest-rate"
-                    class="w-full peer no-spinner outline-none px-4"
+                    class="font-jarkarta font-bold text-lg leading-[125%] w-full peer no-spinner outline-none px-4"
                   />
                   <span
                     class="group-active:bg-lime group-active:text-slate-900 font-bold py-3 px-4 bg-slate-100 text-slate-700 peer-invalid:bg-red peer-invalid:text-white"
@@ -129,13 +135,14 @@
 
               <label
                 for="repayment"
-                class="w-full flex flex-row border border-slate-500 rounded items-center justify-start px-4 py-3 gap-4 cursor-pointer overflow-hidden hover:border-slate-900 active:border-lime active:bg-lime/15"
+                class="w-full flex flex-row border border-slate-500 rounded items-center justify-start px-4 py-3 gap-4 cursor-pointer overflow-hidden hover:border-slate-900 active:border-lime bg-lime/15"
               >
                 <input
                   type="radio"
                   name="mortgage-type"
                   id="repayment"
                   value="repayment"
+                  checked
                   class="appearance-none h-4 w-4 border border-slate-700 rounded-full checked:border-lime checked:bg-lime checked:shadow-[inset_0_0_0_2px_rgba(255,255,255)]"
                 />
                 <p class="font-bold text-lg leading-[125%] text-slate-900">
@@ -207,7 +214,9 @@
           <p class="text-2xl font-bold leading-[125%] text-white mb-4">
             Your results
           </p>
-          <p class="text-base font-medium leading-[150%] text-slate-300 mb-24">
+          <p
+            class="text-base font-medium leading-[150%] text-slate-300 mb-6 md:mb-10"
+          >
             Your results are shown below based on the information you provided.
             To adjust the results, edit the form and click “calculate
             repayments” again.
@@ -217,22 +226,25 @@
           >
             <div class="monthly-stats flex flex-col gap-2">
               <p class="text-base font-medium leading-[150%] text-slate-300">
-                Your monthly repayments
+                Your monthly <span class="text-month">repayments</span>:
               </p>
 
-              <p class="monthly-repayment font-bold text-[2.5rem] text-lime">
-                £1,797.74
+              <p
+                class="monthly-repayment font-bold text-[2.5rem] text-lime md:text-[3.5rem] md:leading-[125%]"
+              >
+                ---
               </p>
             </div>
             <hr class="h-px border-none bg-slate-300/25" />
             <div class="total-stats flex flex-col gap-2">
               <p class="text-base font-medium leading-[150%] text-slate-300">
-                Total you'll repay over the term
+                Total <span class="text-total">you'll repay</span> over the
+                term:
               </p>
               <p
-                class="font-bold text-2xl leading-[125%] text-white total-repayment"
+                class="total-repayment font-bold text-2xl leading-[125%] text-white total-repayment"
               >
-                £539,322.94
+                ---
               </p>
             </div>
           </div>

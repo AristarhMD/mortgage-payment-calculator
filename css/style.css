@@ -3,8 +3,7 @@
 @layer theme, base, components, utilities;
 @layer theme {
   :root, :host {
-    --font-sans: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
-      "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+    --font-sans: "Plus Jakarta Sans", sans-serif;
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
       "Courier New", monospace;
     --color-slate-100: #e4f4fd;
@@ -29,7 +28,6 @@
     --radius-3xl: 1.5rem;
     --default-font-family: var(--font-sans);
     --default-mono-font-family: var(--font-mono);
-    --font-jarkarta: "Plus Jakarta Sans", sans-serif;
     --color-lime: #d8db2f;
     --color-red: #d73328;
   }
@@ -210,6 +208,9 @@
   .mb-4 {
     margin-bottom: calc(var(--spacing) * 4);
   }
+  .mb-6 {
+    margin-bottom: calc(var(--spacing) * 6);
+  }
   .mb-24 {
     margin-bottom: calc(var(--spacing) * 24);
   }
@@ -218,6 +219,9 @@
   }
   .hidden {
     display: none;
+  }
+  .table {
+    display: table;
   }
   .h-4 {
     height: calc(var(--spacing) * 4);
@@ -234,8 +238,14 @@
   .w-full {
     width: 100%;
   }
+  .border-collapse {
+    border-collapse: collapse;
+  }
   .cursor-pointer {
     cursor: pointer;
+  }
+  .resize {
+    resize: both;
   }
   .appearance-none {
     appearance: none;
@@ -306,6 +316,12 @@
   .border-slate-700 {
     border-color: var(--color-slate-700);
   }
+  .error {
+    border-color: var(--color-red);
+  }
+  .bg-black {
+    background-color: var(--color-black);
+  }
   .bg-black\/25 {
     background-color: color-mix(in srgb, #000 25%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
@@ -315,11 +331,17 @@
   .bg-lime {
     background-color: var(--color-lime);
   }
-  .bg-red {
-    background-color: var(--color-red);
+  .bg-lime\/15 {
+    background-color: color-mix(in srgb, #d8db2f 15%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-lime) 15%, transparent);
+    }
   }
   .bg-slate-100 {
     background-color: var(--color-slate-100);
+  }
+  .bg-slate-300 {
+    background-color: var(--color-slate-300);
   }
   .bg-slate-300\/25 {
     background-color: color-mix(in srgb, #9abed5 25%, transparent);
@@ -330,11 +352,19 @@
   .bg-slate-900 {
     background-color: var(--color-slate-900);
   }
+  .from-white {
+    --tw-gradient-from: var(--color-white);
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
   .from-white\/50 {
     --tw-gradient-from: color-mix(in srgb, #fff 50%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       --tw-gradient-from: color-mix(in oklab, var(--color-white) 50%, transparent);
     }
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
+  .to-white {
+    --tw-gradient-to: var(--color-white);
     --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
   }
   .to-white\/50 {
@@ -370,9 +400,6 @@
   }
   .text-center {
     text-align: center;
-  }
-  .font-jarkarta {
-    font-family: var(--font-jarkarta);
   }
   .text-2xl {
     font-size: var(--text-2xl);
@@ -433,6 +460,10 @@
   .underline-offset-3 {
     text-underline-offset: 3px;
   }
+  .outline {
+    outline-style: var(--tw-outline-style);
+    outline-width: 1px;
+  }
   .outline-none {
     --tw-outline-style: none;
     outline-style: none;
@@ -445,11 +476,6 @@
   .group-active\:text-slate-900 {
     &:is(:where(.group):active *) {
       color: var(--color-slate-900);
-    }
-  }
-  .peer-invalid\:border-red {
-    &:is(:where(.peer):invalid ~ *) {
-      border-color: var(--color-red);
     }
   }
   .peer-invalid\:bg-red {
@@ -556,6 +582,11 @@
       margin-inline: auto;
     }
   }
+  .md\:mb-10 {
+    @media (width >= 48rem) {
+      margin-bottom: calc(var(--spacing) * 10);
+    }
+  }
   .md\:grid {
     @media (width >= 48rem) {
       display: grid;
@@ -636,10 +667,22 @@
       padding-inline: calc(var(--spacing) * 10);
     }
   }
-}
-@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap");
-.error {
-  border-color: var(--color-red);
+  .md\:text-\[3\.5rem\] {
+    @media (width >= 48rem) {
+      font-size: 3.5rem;
+    }
+  }
+  .md\:text-\[56px\] {
+    @media (width >= 48rem) {
+      font-size: 56px;
+    }
+  }
+  .md\:leading-\[125\%\] {
+    @media (width >= 48rem) {
+      --tw-leading: 125%;
+      line-height: 125%;
+    }
+  }
 }
 @property --tw-border-style {
   syntax: "*";
@@ -695,6 +738,11 @@
 @property --tw-font-weight {
   syntax: "*";
   inherits: false;
+}
+@property --tw-outline-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
 }
 @property --tw-shadow {
   syntax: "*";
@@ -776,6 +824,7 @@
       --tw-gradient-to-position: 100%;
       --tw-leading: initial;
       --tw-font-weight: initial;
+      --tw-outline-style: solid;
       --tw-shadow: 0 0 #0000;
       --tw-shadow-color: initial;
       --tw-shadow-alpha: 100%;
